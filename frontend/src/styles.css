@@ -65,3 +65,9 @@ body {
 .page-toolbar h1 {
   margin: 0;
 }
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

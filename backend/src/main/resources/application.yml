@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: project-platform-backend
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:15432}/project_platform
+    username: pm_user
+    password: pm_password_dev
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: filesystem:../database
+    baseline-on-migrate: false
+
+mybatis:
+  mapper-locations: classpath:/mappers/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8080

@@ -1,0 +1,55 @@
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.app-shell {
+  min-height: 100%;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.brand {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 700;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.menu {
+  border-right: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+}
+
+.main {
+  padding: 24px;
+}
+
+.page {
+  max-width: 1280px;
+}
+
+.page h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}

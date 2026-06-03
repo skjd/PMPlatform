@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from './views/HomeView.vue'
+import FileReferenceList from './views/file/FileReferenceList.vue'
 import ProjectList from './views/project/ProjectList.vue'
 import TaskList from './views/task/TaskList.vue'
 
@@ -10,6 +11,7 @@ const router = createRouter({
     { path: '/', component: HomeView },
     { path: '/projects', component: ProjectList },
     { path: '/tasks', component: TaskList },
+    { path: '/file-references', component: FileReferenceList },
   ],
 })
 

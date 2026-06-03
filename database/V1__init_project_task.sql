@@ -15,9 +15,9 @@ create table pm_project (
     deleted boolean not null default false
 );
 
-comment on table pm_project is 'Project master records.';
-comment on column pm_project.project_code is 'Readable unique project code.';
-comment on column pm_project.owner_id is 'User id of the project owner.';
+comment on table pm_project is 'PMPlatform schema metadata.';
+comment on column pm_project.project_code is 'PMPlatform schema metadata.';
+comment on column pm_project.owner_id is 'PMPlatform schema metadata.';
 
 create index idx_pm_project_status on pm_project (status);
 create index idx_pm_project_owner_id on pm_project (owner_id);
@@ -36,8 +36,8 @@ create table pm_project_member (
     constraint uk_pm_project_member_user unique (project_id, user_id)
 );
 
-comment on table pm_project_member is 'Members and roles assigned to a project.';
-comment on column pm_project_member.role_code is 'Project role code, such as owner, developer, reviewer.';
+comment on table pm_project_member is 'PMPlatform schema metadata.';
+comment on column pm_project_member.role_code is 'PMPlatform schema metadata.';
 
 create index idx_pm_project_member_project_id on pm_project_member (project_id);
 create index idx_pm_project_member_user_id on pm_project_member (user_id);
@@ -61,9 +61,9 @@ create table pm_task (
     deleted boolean not null default false
 );
 
-comment on table pm_task is 'Project tasks and optional subtasks.';
-comment on column pm_task.assignee_id is 'User id of the task assignee.';
-comment on column pm_task.reporter_id is 'User id of the task creator or reporter.';
+comment on table pm_task is 'PMPlatform schema metadata.';
+comment on column pm_task.assignee_id is 'PMPlatform schema metadata.';
+comment on column pm_task.reporter_id is 'PMPlatform schema metadata.';
 
 create index idx_pm_task_project_id on pm_task (project_id);
 create index idx_pm_task_parent_task_id on pm_task (parent_task_id);
@@ -85,7 +85,7 @@ create table pm_task_comment (
     deleted boolean not null default false
 );
 
-comment on table pm_task_comment is 'Comments and discussion records for tasks.';
+comment on table pm_task_comment is 'PMPlatform schema metadata.';
 
 create index idx_pm_task_comment_task_id on pm_task_comment (task_id);
 create index idx_pm_task_comment_project_id on pm_task_comment (project_id);
@@ -107,8 +107,8 @@ create table pm_file_reference (
     deleted boolean not null default false
 );
 
-comment on table pm_file_reference is 'File references for projects and tasks.';
-comment on column pm_file_reference.file_role is 'File role, such as input, output, report, or attachment.';
+comment on table pm_file_reference is 'PMPlatform schema metadata.';
+comment on column pm_file_reference.file_role is 'PMPlatform schema metadata.';
 
 create index idx_pm_file_reference_project_id on pm_file_reference (project_id);
 create index idx_pm_file_reference_task_id on pm_file_reference (task_id);
@@ -131,8 +131,8 @@ create table pm_design_asset (
     deleted boolean not null default false
 );
 
-comment on table pm_design_asset is 'Design assets created during project development.';
-comment on column pm_design_asset.asset_type is 'Asset category, such as schematic, pcb, model, firmware, document.';
+comment on table pm_design_asset is 'PMPlatform schema metadata.';
+comment on column pm_design_asset.asset_type is 'PMPlatform schema metadata.';
 
 create index idx_pm_design_asset_project_id on pm_design_asset (project_id);
 create index idx_pm_design_asset_task_id on pm_design_asset (task_id);
@@ -155,8 +155,8 @@ create table pm_activity_log (
     deleted boolean not null default false
 );
 
-comment on table pm_activity_log is 'Activity records for project and task operations.';
-comment on column pm_activity_log.action_type is 'Action code for audit and timeline display.';
+comment on table pm_activity_log is 'PMPlatform schema metadata.';
+comment on column pm_activity_log.action_type is 'PMPlatform schema metadata.';
 
 create index idx_pm_activity_log_project_id on pm_activity_log (project_id);
 create index idx_pm_activity_log_task_id on pm_activity_log (task_id);

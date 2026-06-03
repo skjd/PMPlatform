@@ -107,7 +107,7 @@ create table pm_file_reference (
     deleted boolean not null default false
 );
 
-comment on table pm_file_reference is 'Referenced input and output files for projects and tasks.';
+comment on table pm_file_reference is 'File references for projects and tasks.';
 comment on column pm_file_reference.file_role is 'File role, such as input, output, report, or attachment.';
 
 create index idx_pm_file_reference_project_id on pm_file_reference (project_id);
@@ -131,7 +131,7 @@ create table pm_design_asset (
     deleted boolean not null default false
 );
 
-comment on table pm_design_asset is 'Design assets produced or maintained during project development.';
+comment on table pm_design_asset is 'Design assets created during project development.';
 comment on column pm_design_asset.asset_type is 'Asset category, such as schematic, pcb, model, firmware, document.';
 
 create index idx_pm_design_asset_project_id on pm_design_asset (project_id);
@@ -155,7 +155,7 @@ create table pm_activity_log (
     deleted boolean not null default false
 );
 
-comment on table pm_activity_log is 'Project and task activity timeline records.';
+comment on table pm_activity_log is 'Activity records for project and task operations.';
 comment on column pm_activity_log.action_type is 'Action code for audit and timeline display.';
 
 create index idx_pm_activity_log_project_id on pm_activity_log (project_id);

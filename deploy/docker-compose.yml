@@ -8,6 +8,6 @@ services:
       POSTGRES_USER: pm_user
       POSTGRES_PASSWORD: pm_password_dev
     ports:
-      - "5432:5432"
+      - "15432:5432"
     volumes:
       - ./data/postgres:/var/lib/postgresql/data

@@ -6,15 +6,18 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.company.pm.activity.ActivityLogService;
 import com.company.pm.common.NotFoundException;
 
 @Service
 public class TaskService {
 
     private final TaskMapper taskMapper;
+    private final ActivityLogService activityLogService;
 
-    public TaskService(TaskMapper taskMapper) {
+    public TaskService(TaskMapper taskMapper, ActivityLogService activityLogService) {
         this.taskMapper = taskMapper;
+        this.activityLogService = activityLogService;
     }
 
     public List<Task> list(Long projectId) {
@@ -30,24 +33,30 @@ public class TaskService {
     public Task create(TaskRequest request) {
         Task task = toTask(new Task(), request);
         taskMapper.insert(task);
-        return get(task.getId());
+        Task created = get(task.getId());
+        activityLogService.record(created.getProjectId(), created.getId(), "TASK", created.getId(), "CREATE", null, created.getTitle());
+        return created;
     }
 
     @Transactional
     public Task update(Long id, TaskRequest request) {
-        get(id);
+        Task oldTask = get(id);
         Task task = toTask(new Task(), request);
         task.setId(id);
         taskMapper.update(task);
-        return get(id);
+        Task updated = get(id);
+        activityLogService.record(updated.getProjectId(), updated.getId(), "TASK", updated.getId(), "UPDATE", oldTask.getTitle(), updated.getTitle());
+        return updated;
     }
 
     @Transactional
     public void delete(Long id) {
+        Task oldTask = get(id);
         int affected = taskMapper.softDelete(id);
         if (affected == 0) {
             throw new NotFoundException("Task not found");
         }
+        activityLogService.record(oldTask.getProjectId(), oldTask.getId(), "TASK", oldTask.getId(), "DELETE", oldTask.getTitle(), null);
     }
 
     private Task toTask(Task task, TaskRequest request) {
